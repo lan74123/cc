@@ -10,7 +10,6 @@
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
 import Walker from "./Walker.astro";
-import { zhLabel } from "../consts";
 import "../styles/WorkList.css";
 
 export interface Props {
@@ -41,13 +40,12 @@ const {
   positiony,
   index,
 } = Astro.props;
-const type = zhLabel(category);
-const meta = [type, year].filter(Boolean).join(" · ");
+const meta = [category, year].filter(Boolean).join(" · ");
 const number = index ? String(index).padStart(2, "0") : "";
 const facts = [
-  { label: "地點", en: "Location", value: location },
-  { label: "類型", en: "Type", value: type },
-  { label: "年份", en: "Year", value: year },
+  { label: "Location", value: location },
+  { label: "Type", value: category },
+  { label: "Year", value: year },
 ].filter((fact) => fact.value);
 const position = `object-position: ${positionx || "50%"} ${positiony || "50%"}`;
 // The cover's own orientation picks the frame for the large photo, so
@@ -119,7 +117,7 @@ const paneSizes = [
     }
     <p class="work-card-caption font-heading">
       {number && <span class="work-card-caption-num">{number}</span>}
-      {[location, type, year].filter(Boolean).join(" · ")}
+      {[location, category, year].filter(Boolean).join(" · ")}
     </p>
     <div class="work-card-detail-text">
       {
@@ -127,10 +125,7 @@ const paneSizes = [
           <dl class="work-card-facts font-body">
             {facts.map((fact) => (
               <div>
-                <dt class="font-heading">
-                  {fact.label}
-                  <span class="en">{fact.en}</span>
-                </dt>
+                <dt class="font-heading">{fact.label}</dt>
                 <dd>{fact.value}</dd>
               </div>
             ))}
@@ -144,12 +139,11 @@ const paneSizes = [
       }
       <div class="work-card-actions">
         <a href={url} class="work-card-more font-heading">
-          查看作品 <span class="en">View project</span>
-          <span class="work-card-arrow" aria-hidden="true">→</span>
+          View project <span class="work-card-arrow" aria-hidden="true">→</span>
         </a>
       </div>
     </div>
-    <button type="button" class="work-card-cap" aria-label="收合">
+    <button type="button" class="work-card-cap" aria-label="Close details">
       <Walker class="work-card-walker" />
     </button>
   </div>

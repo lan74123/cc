@@ -1,9 +1,8 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Prose from "../components/Prose.astro";
-const pageTitle = "404 找不到頁面";
-const message = "您要找的頁面可能已經移動或不存在。";
-const messageEn =
+const pageTitle = "404: Page Not Found";
+const message =
   "The page you are looking for may have been moved or no longer exists.";
 ---
 
@@ -15,7 +14,6 @@ const messageEn =
         class="font-heading text-sm text-center! text-gray-600 dark:text-gray-400"
       >
         {message}
-        <span class="block mt-1 opacity-70">{messageEn}</span>
       </p>
       <div
         class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4"
@@ -25,14 +23,14 @@ const messageEn =
           class="border border-(--ink) bg-(--ink) text-white dark:text-(--paper) font-heading py-2 px-6 rounded-sm inline-block no-underline transition duration-300 ease-in-out hover:opacity-80 text-center"
           data-astro-reload
         >
-          回到作品 <span class="en">Works</span>
+          Back to Works
         </a>
         <a
           href="/contact/"
           class="border border-(--ink) text-(--ink) font-heading py-2 px-6 rounded-sm inline-block no-underline transition duration-300 ease-in-out hover:opacity-80 text-center"
           data-astro-reload
         >
-          聯絡我們 <span class="en">Contact</span>
+          Contact
         </a>
       </div>
     </div>

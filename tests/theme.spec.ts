@@ -9,17 +9,17 @@ test.describe("Theme", () => {
   }) => {
     await page.emulateMedia({ colorScheme: "light" });
     await page.goto("/works/");
-    const toggle = page.getByRole("button", { name: /切換/ });
+    const toggle = page.getByRole("button", { name: /Switch to/ });
     await toggle.click();
     await expect.poll(() => isDark(page)).toBe(true);
-    await expect(toggle).toHaveAttribute("aria-label", /淺色/);
+    await expect(toggle).toHaveAttribute("aria-label", /Switch to light/);
     await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute(
       "content",
       "#222125",
     );
     await toggle.click();
     await expect.poll(() => isDark(page)).toBe(false);
-    await expect(toggle).toHaveAttribute("aria-label", /深色/);
+    await expect(toggle).toHaveAttribute("aria-label", /Switch to dark/);
     await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute(
       "content",
       "#f2f2f2",

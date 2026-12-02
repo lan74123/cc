@@ -4,7 +4,7 @@ import { ALL_PAGES, PROJECT_PAGE } from "./pages";
 test.describe("Meta tags and SEO", () => {
   test("titles read 'Page | CC Space'", async ({ page }) => {
     await page.goto("/works/");
-    await expect(page).toHaveTitle("作品 | CC Space");
+    await expect(page).toHaveTitle("Works | CC Space");
     await page.goto(PROJECT_PAGE);
     await expect(page).toHaveTitle(/^.+ \| CC Space$/);
   });

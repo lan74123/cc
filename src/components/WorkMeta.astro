@@ -1,6 +1,4 @@
 ---
-import { zhLabel } from "../consts";
-
 // Project facts under the title: a row of labelled columns between hairlines
 // (two per row on phones), set apart from the description below.
 export interface Props {
@@ -13,10 +11,10 @@ export interface Props {
 const { location, year, client, category } = Astro.props;
 
 const fields = [
-  { label: "地點", en: "Location", value: location },
-  { label: "類型", en: "Type", value: zhLabel(category) },
-  { label: "年份", en: "Year", value: year },
-  { label: "業主", en: "Client", value: client },
+  { label: "Location", value: location },
+  { label: "Type", value: category },
+  { label: "Year", value: year },
+  { label: "Client", value: client },
 ].filter((field) => field.value);
 ---
 
@@ -25,10 +23,7 @@ const fields = [
     <dl class="work-meta font-body not-prose">
       {fields.map((field) => (
         <div>
-          <dt class="font-heading">
-            {field.label}
-            <span class="en">{field.en}</span>
-          </dt>
+          <dt class="font-heading">{field.label}</dt>
           <dd>{field.value}</dd>
         </div>
       ))}

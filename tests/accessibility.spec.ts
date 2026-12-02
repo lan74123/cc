@@ -69,7 +69,7 @@ test.describe("Accessibility", () => {
     const label = await page.evaluate(() =>
       document.activeElement?.getAttribute("aria-label"),
     );
-    expect(label).toMatch(/首頁/);
+    expect(label).toMatch(/home/i);
   });
 
   test("dark mode: background and text colours differ", async ({ page }) => {

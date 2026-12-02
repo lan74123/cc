@@ -5,8 +5,6 @@ export interface RouteCollection {
   name: CollectionName;
   /** Title shown on the collection index page. */
   title: string;
-  /** English name, shown as the smaller second line. */
-  en: string;
 }
 
 /**
@@ -15,8 +13,8 @@ export interface RouteCollection {
  * and RSS routes.
  */
 export const ROUTE_COLLECTIONS: readonly RouteCollection[] = [
-  { name: "works", title: "作品", en: "Works" },
-  { name: "research", title: "研究", en: "Research" },
+  { name: "works", title: "Works" },
+  { name: "research", title: "Research" },
 ] as const;
 
 export function getRouteCollection(name: string): RouteCollection {

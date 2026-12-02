@@ -83,11 +83,3 @@ h1 {
   margin: 1rem 0;
   font-size: 2.5rem;
 }
-
-/* English as the smaller second voice beside Chinese: 作品 Works. */
-.en {
-  margin-left: 0.35em;
-  font-size: 0.85em;
-  letter-spacing: 0.04em;
-  opacity: 0.6;
-}

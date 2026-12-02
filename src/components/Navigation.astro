@@ -12,14 +12,13 @@ const isCurrent = (href: string): boolean => {
 <nav
   id="nav-links"
   class="nav-links collapsed font-heading capitalize"
-  aria-label="網站選單"
+  aria-label="Site navigation"
   inert
 >
   {
     NAV_LINKS.map((n) => (
       <a href={n.href} aria-current={isCurrent(n.href) ? "page" : undefined}>
         {n.label}
-        <span class="en">{n.en}</span>
       </a>
     ))
   }

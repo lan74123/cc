@@ -9,7 +9,7 @@
   type="button"
   id="theme-toggle-btn"
   class="w-[30px] h-[30px] bg-transparent border-0 p-0 cursor-pointer relative after:absolute after:-inset-[7px] after:content-[''] flex items-center justify-center"
-  aria-label="切換深色模式"
+  aria-label="Switch to dark theme"
 >
   <svg
     xmlns="http://www.w3.org/2000/svg"
@@ -75,7 +75,10 @@
 
     function syncAria() {
       const isDark = document.documentElement.classList.contains("dark");
-      btn!.setAttribute("aria-label", isDark ? "切換淺色模式" : "切換深色模式");
+      btn!.setAttribute(
+        "aria-label",
+        isDark ? "Switch to light theme" : "Switch to dark theme",
+      );
       circle!.setAttribute("r", isDark ? "5" : "9");
     }
 

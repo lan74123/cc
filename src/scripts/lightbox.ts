@@ -150,7 +150,7 @@ function toggleNavVisibility(visible: boolean): void {
 function updateZoomIcon(): void {
   const zoomBtn = overlay?.querySelector<HTMLElement>(".lightbox-zoom");
   if (!zoomBtn) return;
-  zoomBtn.setAttribute("aria-label", isZoomed() ? "縮小" : "放大");
+  zoomBtn.setAttribute("aria-label", isZoomed() ? "Zoom out" : "Zoom in");
   zoomBtn.innerHTML = isZoomed()
     ? `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg>`
     : `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>`;
@@ -163,18 +163,18 @@ function createOverlay(): HTMLDivElement {
   el.className = "lightbox-overlay";
   el.setAttribute("role", "dialog");
   el.setAttribute("aria-modal", "true");
-  el.setAttribute("aria-label", "照片檢視");
+  el.setAttribute("aria-label", "Image lightbox");
   el.innerHTML = `
-    <button class="lightbox-close" aria-label="關閉">
+    <button class="lightbox-close" aria-label="Close lightbox">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
     </button>
-    <button class="lightbox-zoom" aria-label="放大">
+    <button class="lightbox-zoom" aria-label="Zoom in">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
     </button>
-    <button class="lightbox-prev" aria-label="上一張">
+    <button class="lightbox-prev" aria-label="Previous image">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
     </button>
-    <button class="lightbox-next" aria-label="下一張">
+    <button class="lightbox-next" aria-label="Next image">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg>
     </button>
     <img class="lightbox-img" alt="" />

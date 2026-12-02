@@ -6,7 +6,7 @@ test.describe("ScrollToTop", () => {
     page,
   }) => {
     await page.goto(PROJECT_PAGE);
-    const btn = page.getByRole("button", { name: "回到頂端" });
+    const btn = page.getByRole("button", { name: "Scroll to top" });
     await expect(btn).toBeHidden();
     await page.evaluate(() => window.scrollTo(0, 1500));
     await expect(btn).toBeVisible();
@@ -47,7 +47,7 @@ test.describe("islands survive client-side navigation (ClientRouter)", () => {
   test("theme toggle still works", async ({ page }) => {
     await navigateIn(page);
     const toggle = page.getByRole("button", {
-      name: /切換(淺色|深色)模式/,
+      name: /switch to (light|dark) theme/i,
     });
     const before = await page.evaluate(() =>
       document.documentElement.classList.contains("dark"),

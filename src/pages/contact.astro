@@ -7,8 +7,8 @@ import "../styles/Contact.css";
 // Worker secret). Allowed on ccspace.tw, www and the preview site.
 const TURNSTILE_SITEKEY = "0x4AAAAAAFe6s7kC1Ks07ds8";
 
-const title = "聯絡";
-const description = "與 CC Space 聊聊您的空間。Get in touch about a project.";
+const title = "Contact";
+const description = "Get in touch about a project.";
 
 // Same label/value layout as the project details (WorkMeta.astro).
 const channels = [
@@ -66,10 +66,7 @@ const choices = [
     <Prose>
       <div class="contact not-prose">
         <header class="contact-intro">
-          <h1 class="font-heading">
-            {title}
-            <span class="en">Contact</span>
-          </h1>
+          <h1 class="font-heading">{title}</h1>
           <p class="contact-lead font-body">
             想聊聊您的空間嗎？留下幾項基本資料，我們會在工作時間內與您聯絡。
             <span class="contact-en"

@@ -4,10 +4,11 @@ export const SITE_TITLE = "CC Space";
 export const SITE_DESCRIPTION = "Interior design studio.";
 export const SITE_AUTHOR = "CC Space";
 
-/** Page language and its OpenGraph locale. The content is written in
- *  English; switch both to "zh-Hant" / "zh_TW" if it moves to Chinese. */
-export const SITE_LANG = "en";
-export const SITE_LOCALE = "en_US";
+/** Page language and its OpenGraph locale. Declared as Traditional Chinese
+ *  (the studio and its visitors are in Taiwan) so browsers do not offer to
+ *  translate the pages, even where the visible text is English. */
+export const SITE_LANG = "zh-Hant";
+export const SITE_LOCALE = "zh_TW";
 
 /** Studio name shown in the footer copyright notice. */
 export const SITE_COPYRIGHT_OWNER = "CC Space";

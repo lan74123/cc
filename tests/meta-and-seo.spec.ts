@@ -45,10 +45,11 @@ test.describe("Meta tags and SEO", () => {
   });
 
   test("noindex only on the preview site", async ({ page }) => {
-    // PUBLIC_PREVIEW=1 builds show the layout panel and must stay out of
-    // search engines; production builds have neither.
+    // PUBLIC_PREVIEW=1 builds list the placeholder projects and must stay
+    // out of search engines; production builds have neither.
     await page.goto("/works/");
-    const preview = (await page.locator("#preview-switcher").count()) > 0;
+    const preview =
+      (await page.locator('a[href*="/works/sample-"]').count()) > 0;
     await expect(
       page.locator('meta[name="robots"][content*="noindex"]'),
     ).toHaveCount(preview ? 1 : 0);

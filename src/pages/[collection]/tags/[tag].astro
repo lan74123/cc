@@ -12,6 +12,7 @@ import {
   ROUTE_COLLECTIONS,
   getRouteCollection,
 } from "../../../config/collections";
+import { zhLabel } from "../../../consts";
 
 export async function getStaticPaths() {
   const paths: {
@@ -32,13 +33,13 @@ export async function getStaticPaths() {
 
 const { tag, collection: collName } = Astro.params;
 const { posts, collectionSlug } = Astro.props;
-getRouteCollection(collName!); // validates the collection param
+const config = getRouteCollection(collName!);
 
 const sorted = [...posts].sort(sortByDate);
 ---
 
-<BaseLayout title={`${tag} -- ${collectionSlug}`} is404Page={false}>
-  <h1 class="sr-only">{tag}</h1>
+<BaseLayout title={`${zhLabel(tag)} – ${config.title}`} is404Page={false}>
+  <h1 class="sr-only">{zhLabel(tag)}</h1>
   <div class="work-list">
     {
       sorted.map((post, i) => (

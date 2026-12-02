@@ -9,7 +9,7 @@
   type="button"
   id="hamburger-btn"
   class="w-[30px] h-[30px] bg-transparent border-0 p-0 cursor-pointer relative after:absolute after:-inset-[7px] after:content-[''] hamburger flex items-center justify-center"
-  aria-label="Open menu"
+  aria-label="開啟選單 Open menu"
   aria-expanded="false"
   aria-controls="nav-links"
 >
@@ -47,7 +47,7 @@
 
     function closeMenu() {
       isOpen = false;
-      btn!.setAttribute("aria-label", "Open menu");
+      btn!.setAttribute("aria-label", "開啟選單 Open menu");
       btn!.setAttribute("aria-expanded", "false");
       b1!.style.transform = "translateY(0) rotate(0)";
       b2!.style.opacity = "1";
@@ -62,7 +62,7 @@
 
     function openMenu() {
       isOpen = true;
-      btn!.setAttribute("aria-label", "Close menu");
+      btn!.setAttribute("aria-label", "關閉選單 Close menu");
       btn!.setAttribute("aria-expanded", "true");
       b1!.style.transform = "translateY(8px) rotate(45deg)";
       b2!.style.opacity = "0";

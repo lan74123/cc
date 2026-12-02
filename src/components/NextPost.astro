@@ -6,6 +6,7 @@ import { getImage } from "astro:assets";
 import type { ImageMetadata } from "astro";
 import { getEntries, type CollectionName } from "../scripts/collections";
 import { sortByDate } from "./sortByDate";
+import { zhLabel } from "../consts";
 
 export interface Props {
   currentId: string;
@@ -55,7 +56,9 @@ const route = await Promise.all(
       url: `/${collection}/${post.id}/`,
       num: String(i + 1).padStart(2, "0"),
       title: post.data.title,
-      meta: [post.data.category, post.data.year].filter(Boolean).join(" · "),
+      meta: [zhLabel(post.data.category), post.data.year]
+        .filter(Boolean)
+        .join(" · "),
       image: imageData,
       here: i === hereIndex,
       last: i === ordered.length - 1,
@@ -64,8 +67,9 @@ const route = await Promise.all(
 );
 
 const isWorks = collection === "works";
-const heading = isWorks ? "Discover more works" : "Discover more research";
-const indexLabel = isWorks ? "All works" : "All research";
+const heading = isWorks ? "更多作品" : "更多研究";
+const indexLabel = isWorks ? "全部作品" : "全部研究";
+const indexEn = isWorks ? "All works" : "All research";
 ---
 
 {
@@ -79,7 +83,8 @@ const indexLabel = isWorks ? "All works" : "All research";
           {heading}
         </h2>
         <a href={`/${collection}/`} class="more-index font-heading">
-          {indexLabel} <span aria-hidden="true">→</span>
+          {indexLabel} <span class="en">{indexEn}</span>
+          <span aria-hidden="true">→</span>
         </a>
       </div>
       <ol class="more-route">

@@ -1,11 +1,14 @@
 ---
+import { zhLabel } from "../consts";
+
 export interface Props {
   images: string;
   tag: string;
   url: string;
 }
 
-const { images, tag, url } = Astro.props;
+const { images, tag: tagValue, url } = Astro.props;
+const tag = zhLabel(tagValue);
 ---
 
 <div class="randomimage relative group border-0" data-images={images}>

@@ -49,11 +49,11 @@ test.describe("Lightbox", () => {
 
   test("the zoom button's label follows the zoom", async ({ page }) => {
     const zoom = page.locator(".lightbox-zoom");
-    await expect(zoom).toHaveAttribute("aria-label", "Zoom in");
+    await expect(zoom).toHaveAttribute("aria-label", "放大");
     await zoom.click();
-    await expect(zoom).toHaveAttribute("aria-label", "Zoom out");
+    await expect(zoom).toHaveAttribute("aria-label", "縮小");
     await zoom.click();
-    await expect(zoom).toHaveAttribute("aria-label", "Zoom in");
+    await expect(zoom).toHaveAttribute("aria-label", "放大");
   });
 
   test("a drag released outside the photo does not stick", async ({ page }) => {

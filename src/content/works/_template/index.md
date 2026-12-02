@@ -10,11 +10,11 @@
 
 title: "專案名稱"
 pubDate: 2026-10-20 # 日期：作品列表依這個由新到舊排列
-category: Home # Home（住宅）或 Commerce（商空）
+category: Home # Home 或 Commerce，網頁上顯示為「住宅」或「商業空間」
 tags: [home] # 標籤，小寫英文，例如 [home] 或 [commerce]
-location: "Kaohsiung" # 地點，不需要可整行刪除
+location: "高雄" # 地點，不需要可整行刪除
 year: "2026" # 完工年份，不需要可整行刪除
-client: "Private Client" # 業主，不需要可整行刪除
+client: "私人業主" # 業主，不需要可整行刪除
 
 # 封面照片：作品列表和專案頁最上方的大圖
 image:

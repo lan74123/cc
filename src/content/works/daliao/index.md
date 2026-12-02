@@ -3,9 +3,9 @@ title: "Daliao"
 pubDate: "2026-09-14T05:34:29.053Z"
 tags: [home]
 category: Home
-location: "Kaohsiung"
+location: "高雄"
 year: "2026"
-client: "Private Client"
+client: "私人業主"
 image:
   src: ./1.jpg
   alt: "Daliao 1"

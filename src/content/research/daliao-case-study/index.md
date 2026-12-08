@@ -2,7 +2,7 @@
 title: "Case Study: Lessons From the Daliao Extension"
 pubDate: "2026-09-15T02:00:00.000Z"
 image:
-  src: ../../works/daliao/2.jpg
+  src: ../../works/daliao/02.jpg
   alt: "Daliao extension interior"
 description: "What a single-storey fitness studio extension taught us about reconciling new volumes with an existing house, and where the landscaping budget is best spent."
 ---

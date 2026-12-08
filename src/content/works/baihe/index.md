@@ -1,5 +1,5 @@
 ---
-title: "Baihe"
+title: "白河"
 pubDate: 2025-03-01
 category: Commerce
 tags: [commerce]
@@ -9,9 +9,9 @@ client: "Private Client"
 image:
   src: ./01.jpg
   alt: "Dessert shop dining area with green walls and wooden chairs"
-description: "Self-built dessert shop in Baihe, Tainan. 99 m² / 30 ping, completed 2025."
+description: "台南白河自地自建甜點店，99 m²／30 坪，2025 年完工。"
 ---
 
-Self-built dessert shop in Baihe, Tainan.
+台南白河自地自建甜點店。
 
-Area: 99 m² / 30 ping · Completed: March 2025 · Type: Self-built / commercial space
+坪數：99 m²／30 坪 · 完工：2025 年 3 月 · 類型：自地自建／商業空間

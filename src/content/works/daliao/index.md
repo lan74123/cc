@@ -1,5 +1,5 @@
 ---
-title: "Daliao"
+title: "大寮"
 pubDate: "2026-09-14T05:34:29.053Z"
 category: Home
 tags: [home]
@@ -9,9 +9,9 @@ client: "Private Client"
 image:
   src: ./01.jpg
   alt: "Chair in striped sunlight by the window"
-description: "Old townhouse renovation in Daliao, Kaohsiung. 165 m² / 50 ping, completed 2026."
+description: "高雄大寮老透天翻修，165 m²／50 坪，2026 年完工。"
 ---
 
-Old townhouse renovation in Daliao, Kaohsiung.
+高雄大寮老透天翻修。
 
-Area: 165 m² / 50 ping · Completed: January 2026 · Type: Old house renovation / townhouse
+坪數：165 m²／50 坪 · 完工：2026 年 1 月 · 類型：老屋翻新／透天

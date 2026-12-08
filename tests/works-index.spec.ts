@@ -130,7 +130,7 @@ test.describe("Index on a phone", () => {
   }) => {
     await page.goto("/works/");
     const rows = page.locator(".work-card");
-    // One project leaves too little page to scroll to 300px.
+    // One project leaves too little page to scroll.
     test.skip((await rows.count()) < 2, "needs two rows (preview build)");
     const row = rows.first();
     const href = await row.locator("h2 a").getAttribute("href");
@@ -138,7 +138,12 @@ test.describe("Index on a phone", () => {
     const cap = row.locator(".work-card-cap");
     // Scrolling back up turns the figure up the page...
     await expect(page.locator("html")).not.toHaveAttribute("data-scroll-hold");
-    for (const top of [300, 200]) {
+    // Scroll from the bottom, so two short rows leave enough room.
+    const bottom = await page.evaluate(
+      () => document.documentElement.scrollHeight - innerHeight,
+    );
+    test.skip(bottom < 150, "too little page to scroll back up");
+    for (const top of [bottom, bottom - 100]) {
       await page.evaluate((y) => {
         window.scrollTo({ top: y, behavior: "instant" });
         return new Promise((r) => requestAnimationFrame(() => r(null)));

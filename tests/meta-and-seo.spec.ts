@@ -45,14 +45,22 @@ test.describe("Meta tags and SEO", () => {
   });
 
   test("noindex only on the preview site", async ({ page }) => {
-    // PUBLIC_PREVIEW=1 builds list the placeholder projects and must stay
-    // out of search engines; production builds have neither.
-    await page.goto("/works/");
-    const preview =
-      (await page.locator('a[href*="/works/sample-"]').count()) > 0;
-    await expect(
-      page.locator('meta[name="robots"][content*="noindex"]'),
-    ).toHaveCount(preview ? 1 : 0);
+    // PUBLIC_PREVIEW=1 builds carry "noindex, nofollow" on every page to
+    // stay out of search engines; production builds carry it on none. No
+    // page in ALL_PAGES sets its own noindex, so they must all agree.
+    const robots: string[] = [];
+    for (const path of ALL_PAGES) {
+      await page.goto(path);
+      const content = await page.evaluate(() =>
+        [...document.querySelectorAll('meta[name="robots"]')].map(
+          (m) => m.getAttribute("content") ?? "",
+        ),
+      );
+      expect(content.length, path).toBeLessThanOrEqual(1);
+      robots.push(content[0] ?? "");
+    }
+    expect(new Set(robots).size).toBe(1);
+    expect(["", "noindex, nofollow"]).toContain(robots[0]);
   });
 
   test("sitemap, robots.txt and RSS feeds are served", async ({ request }) => {

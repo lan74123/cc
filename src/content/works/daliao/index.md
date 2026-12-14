@@ -8,7 +8,9 @@ year: "2026"
 client: "Private Client"
 image:
   src: ./01.jpg
-  alt: "Chair in striped sunlight by the window"
+  alt: "Dining table by the window with wooden blinds and a pendant lamp"
+  positionx: "63%"
+  positiony: "75%"
 description: "高雄大寮老透天翻修，165 m²／50 坪，2026 年完工。"
 ---
 

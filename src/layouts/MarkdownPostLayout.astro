@@ -50,7 +50,9 @@ const baseUrl = new URL(Astro.request.url).origin;
 // wide). The photo fills a box 100vw wide and, with the 20% parallax
 // overscan, 86.4% of the screen high below 1200px (72svh box) and 93.6%
 // from 1200px (78vh box), so a landscape cover may need more than 100vw
-// of width to cover it; sizes asks for exactly that.
+// of width to cover it; sizes asks for exactly that. On 3x phones it asks
+// for two thirds of that, so they fetch a 2x copy (about half the bytes;
+// the difference does not show at that size).
 const heroImage = image
   ? await getImage({
       src: image,
@@ -65,6 +67,7 @@ const heroAspect =
   image && typeof image === "object" ? image.width / image.height : 16 / 9;
 const heroSizes = [
   `(min-width: 1200px) max(100vw, ${(heroAspect * 93.6).toFixed(1)}vh)`,
+  `(min-resolution: 2.5dppx) max(66.7vw, ${((heroAspect * 86.4 * 2) / 3).toFixed(1)}svh)`,
   `max(100vw, ${(heroAspect * 86.4).toFixed(1)}svh)`,
 ].join(", ");
 

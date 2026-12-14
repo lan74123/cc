@@ -210,6 +210,13 @@ document.addEventListener("astro:page-load", () => {
   let touched = false;
   const onDown = (event: PointerEvent) => {
     touched = event.pointerType !== "mouse";
+    // Phones: start fetching a closed row's large photo as the finger
+    // lands, rather than at the click that opens it a moment later.
+    if (split()) return;
+    const card = (event.target as Element).closest(".work-card");
+    if (!card || card.classList.contains("is-open")) return;
+    const img = card.querySelector<HTMLImageElement>(".work-card-big img");
+    if (img && img.loading === "lazy") img.loading = "eager";
   };
   const onClick = (event: MouseEvent) => {
     const wasTouch = touched;

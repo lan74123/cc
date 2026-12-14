@@ -61,11 +61,13 @@ const thumbLoading = index !== undefined && index <= 4 ? "eager" : "lazy";
 // photo's shape, so the frame's width is enough. The wide-screen pane is
 // taller than it is wide (top 6.5rem, bottom 4.5rem; 6rem below 1200px),
 // so a landscape photo is cropped at the sides and needs the pane's
-// height times its aspect ratio in width.
+// height times its aspect ratio in width. 3x phones ask for two thirds of
+// the width, so they fetch a 2x copy (about half the bytes).
 const aspect = typeof image === "object" ? image.width / image.height : 1.5;
 const paneSizes = [
   `(min-width: 1200px) max(calc(54vw - 6rem), calc((100vh - 11rem) * ${aspect.toFixed(3)}))`,
   `(min-width: 800px) max(calc(54vw - 6rem), calc((100vh - 12.5rem) * ${aspect.toFixed(3)}))`,
+  "(min-resolution: 2.5dppx) calc((100vw - 7rem) * 0.667)",
   "calc(100vw - 7rem)",
 ].join(", ");
 ---

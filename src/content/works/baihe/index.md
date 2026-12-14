@@ -8,7 +8,7 @@ year: "2025"
 client: "Private Client"
 image:
   src: ./01.jpg
-  alt: "Dessert shop dining area with green walls and wooden chairs"
+  alt: "Coffee bar with pink tiled counter, espresso machine and glass block window"
 description: "台南白河自地自建甜點店，99 m²／30 坪，2025 年完工。"
 ---
 

@@ -45,13 +45,22 @@ document.addEventListener("astro:page-load", () => {
   };
   // Phones fetch a row's large photo only as it opens, so it would pop
   // in partway through the opening; it fades in once loaded instead.
+  // It waits for the decode too: a photo fetched on finger down (see
+  // onDown) is often complete but not yet decoded at the click, and would
+  // flash the empty frame for a frame or two, then pop in. One already
+  // decoded clears in the same task, so it shows at once with no fade.
   const fadeIn = (card: Element) => {
     const frame = card.querySelector(".work-card-big");
     const img = frame?.querySelector("img");
-    if (!frame || !img || img.complete) return;
+    if (!frame || !img) return;
     frame.classList.add("is-loading");
     const done = () => frame.classList.remove("is-loading");
-    img.addEventListener("load", done, { once: true });
+    const show = () => img.decode().then(done, done);
+    if (img.complete) {
+      void show();
+      return;
+    }
+    img.addEventListener("load", show, { once: true });
     img.addEventListener("error", done, { once: true });
   };
   const setOpen = (card: Element, open: boolean) => {

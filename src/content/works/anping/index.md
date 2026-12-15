@@ -8,7 +8,9 @@ year: "2026"
 client: "Private Client"
 image:
   src: ./01.jpg
-  alt: "Living room view of the pink built-in cabinet and kitchen island"
+  alt: "Pink built-in cabinets with a pink tiled niche and pendant light"
+  positionx: "82%"
+  positiony: "55%"
 description: "台南安平新成屋電梯大樓住宅，66 m²／20 坪，2026 年完工。"
 ---
 

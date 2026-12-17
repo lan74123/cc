@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import Intro from "../../components/Intro.astro";
 import WorkCard from "../../components/WorkCard.astro";
 import { sortByDate } from "../../components/sortByDate";
 import { getEntries, workCardProps } from "../../scripts/collections";
@@ -20,6 +21,7 @@ const sorted = [...posts].sort(sortByDate);
 ---
 
 <BaseLayout title={config.title} is404Page={false}>
+  {config.name === "works" && <Intro />}
   <h1 class="sr-only">{config.title}</h1>
   <div class="work-list">
     {

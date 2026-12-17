@@ -1,4 +1,5 @@
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect } from "./fixtures";
+import { type Page } from "@playwright/test";
 import { INDEX_PAGES } from "./pages";
 
 // The index rows (WorkCard.astro): the route list settled with the

@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./fixtures";
 import { ALL_PAGES, PROJECT_PAGE } from "./pages";
 
 test.describe("Meta tags and SEO", () => {

@@ -1,15 +1,19 @@
 export type Theme = "light" | "dark";
 
+/** Holds a visitor's own choice, saved only when they use the toggle. (An
+ *  earlier key, "theme", also saved the device's setting on every visit.) */
+const STORAGE_KEY = "theme-choice";
+
+/** Light, unless the visitor chose dark with the toggle. The device's own
+ *  dark setting is not followed. The inline script in BaseLayout.astro makes
+ *  the same test before the first paint. */
 export function getThemePreference(): Theme {
   try {
-    const stored = localStorage.getItem("theme");
-    if (stored === "dark" || stored === "light") return stored;
+    if (localStorage.getItem(STORAGE_KEY) === "dark") return "dark";
   } catch {
     // localStorage may be unavailable in private browsing or restricted contexts
   }
-  return window.matchMedia("(prefers-color-scheme: dark)").matches
-    ? "dark"
-    : "light";
+  return "light";
 }
 
 export function applyTheme(theme: Theme): void {
@@ -17,11 +21,6 @@ export function applyTheme(theme: Theme): void {
   document
     .querySelector('meta[name="theme-color"]')
     ?.setAttribute("content", theme === "dark" ? "#222125" : "#f2f2f2");
-  try {
-    localStorage.setItem("theme", theme);
-  } catch {
-    // localStorage may be unavailable in private browsing or restricted contexts
-  }
 }
 
 export function toggleTheme(): void {
@@ -32,6 +31,11 @@ export function toggleTheme(): void {
     : "light";
   const newTheme: Theme = currentTheme === "dark" ? "light" : "dark";
   applyTheme(newTheme);
+  try {
+    localStorage.setItem(STORAGE_KEY, newTheme);
+  } catch {
+    // localStorage may be unavailable in private browsing or restricted contexts
+  }
 }
 
 /**

@@ -23,7 +23,7 @@ graph TD
 1. **ThemeToggle** (self-contained Astro component):
    - Inline SVG with CSS-driven dark-state visuals (ray opacity/scale, circle radius)
    - Dispatches `theme-toggle` custom event on click
-   - `theme.ts` handles localStorage persistence and the `dark` class on `<html>`
+   - `theme.ts` handles localStorage persistence (`theme-choice`, saved only on toggle) and the `dark` class on `<html>`
    - `initTheme()` is called in the script block (idempotent -- safe across navigations)
    - All DOM hooks re-wire on `astro:page-load` for ClientRouter compatibility
 

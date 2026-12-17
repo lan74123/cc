@@ -141,7 +141,8 @@ bun x html-validate dist/path/to/page.html              # validate one generated
 - Each script wires DOM inside an `astro:page-load` event handler so it survives ClientRouter view-transition swaps.
 - Cleanup closures tear down previous listeners before re-adding, preventing accumulation across navigations.
 - The four interactive islands are:
-  - **ThemeToggle.astro**: SVG sun/moon toggle; dispatches `theme-toggle` event; CSS drives dark-state visuals; `theme.ts` handles localStorage and the `dark` class.
+  - **ThemeToggle.astro**: SVG sun/moon toggle; dispatches `theme-toggle` event; CSS drives dark-state visuals; `theme.ts` handles localStorage and the `dark` class. The site opens light whatever the device is set to (client's decision); dark is only for visitors who chose it, saved under `theme-choice` when they use the toggle. `BaseLayout.astro`'s inline script repeats the test before first paint.
+  - **Intro.astro**: opening screen on `/works/`; the wordmark comes into focus page-wide, then shrinks onto the header logo (about 3 s). `BaseLayout.astro`'s inline script decides before first paint whether it plays (`<html data-intro>`): only when `/works/` is the first page of the browser session, never with reduced motion. A tap, key or scroll skips it. `/works/?intro` always plays it. Specs import `test` from `tests/fixtures.ts`, which marks it as seen; `tests/intro.spec.ts` covers it.
   - **Hamburger.astro**: Mobile menu toggle with 3-bar-to-X animation, Escape key handler, and click-outside-to-close.
   - **ScrollToTop.astro**: rAF-throttled visibility toggle; smooth `window.scrollTo`; semi-opaque pill kept clear of the mobile browser toolbar and the footer.
   - **HeroImage.astro**: Parallax hero with translate3d scroll, IntersectionObserver gate, rAF+lerp loop, fade-in on load, and `prefers-reduced-motion` respect.

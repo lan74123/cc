@@ -129,22 +129,43 @@ const formattedUpdatedDate = updatedDate
     <meta charset="utf-8" />
     <!-- Browser bar colour on phones; follows the theme (theme.ts). -->
     <meta name="theme-color" content="#f2f2f2" />
-    <!-- Dark theme before the first paint, so a dark-theme visitor never
-         sees the light page flash first. theme.ts takes over after load. -->
+    <!-- The site opens light whatever the device is set to; dark only for
+         visitors who chose it with the toggle. Applied before the first
+         paint, so they never see the light page flash first. theme.ts
+         takes over after load. -->
     <script is:inline>
       (() => {
         let t = null;
         try {
-          t = localStorage.getItem("theme");
+          t = localStorage.getItem("theme-choice");
         } catch {}
-        const dark =
-          t === "dark" ||
-          (t !== "light" &&
-            window.matchMedia("(prefers-color-scheme: dark)").matches);
+        const dark = t === "dark";
         document.documentElement.classList.toggle("dark", dark);
         document
           .querySelector('meta[name="theme-color"]')
           ?.setAttribute("content", dark ? "#222125" : "#f2f2f2");
+      })();
+    </script>
+    <!-- Opening screen (Intro.astro): plays when /works/ is the first page
+         of the browser session. The same script on every page, so a visit
+         that starts elsewhere counts as seen and ClientRouter does not run
+         it again. The timeout brings the page back if the intro breaks. -->
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        let seen = false;
+        try {
+          seen = sessionStorage.getItem("intro-seen") === "1";
+          sessionStorage.setItem("intro-seen", "1");
+        } catch {
+          seen = true;
+        }
+        if (!/^\/works\/?$/.test(location.pathname)) return;
+        const forced = new URLSearchParams(location.search).has("intro");
+        const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (calm || (seen && !forced)) return;
+        root.dataset.intro = "on";
+        setTimeout(() => root.removeAttribute("data-intro"), 6000);
       })();
     </script>
     <link rel="icon" href="/favicon.ico" sizes="32x32" />

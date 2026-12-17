@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./fixtures";
 
 const isDark = (page: import("@playwright/test").Page) =>
   page.evaluate(() => document.documentElement.classList.contains("dark"));
@@ -41,9 +41,23 @@ test.describe("Theme", () => {
       .toBe("1");
   });
 
+  test("opens light on a device set to dark, until the toggle is used", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ colorScheme: "dark" });
+    await page.goto("/works/");
+    expect(await isDark(page)).toBe(false);
+    expect(
+      await page.evaluate(() => localStorage.getItem("theme-choice")),
+    ).toBeNull();
+    await page.getByRole("button", { name: /Switch to dark/ }).click();
+    await page.reload();
+    expect(await isDark(page)).toBe(true);
+  });
+
   test("a stored choice persists across pages", async ({ page }) => {
     await page.goto("/works/");
-    await page.evaluate(() => localStorage.setItem("theme", "dark"));
+    await page.evaluate(() => localStorage.setItem("theme-choice", "dark"));
     await page.goto("/about/");
     await expect.poll(() => isDark(page)).toBe(true);
   });
@@ -51,8 +65,8 @@ test.describe("Theme", () => {
   test("dark theme is applied before the first paint (no light flash)", async ({
     page,
   }) => {
-    await page.emulateMedia({ colorScheme: "dark" });
     await page.addInitScript(() => {
+      localStorage.setItem("theme-choice", "dark");
       new MutationObserver(() => {
         const w = window as unknown as { __firstBody?: boolean };
         if (document.body && w.__firstBody === undefined) {

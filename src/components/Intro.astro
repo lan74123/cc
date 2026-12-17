@@ -1,0 +1,178 @@
+---
+// Opening screen of the site: on the paper background the CC Space
+// wordmark comes into focus as wide as the page, like a magazine's
+// masthead, then shrinks onto the header's logo while the works rise in.
+//
+// Whether it plays is decided before the first paint by the inline script
+// in BaseLayout.astro, which sets <html data-intro="on">: only when /works/
+// is the first page of the browser session, never with reduced motion.
+// `/works/?intro` always plays it, for showing it to someone.
+// States: "on" (page hidden), "go" (page coming in), no attribute (done).
+// A tap, a key or a scroll skips it.
+import Logo from "../assets/logo/ccspace_b.svg";
+---
+
+<div id="intro" class="intro" aria-hidden="true">
+  <div class="intro-mark">
+    <Logo class="intro-logo" width="393" height="96" fill="currentColor" />
+  </div>
+</div>
+
+<script is:inline>
+  (() => {
+    const root = document.documentElement;
+    const intro = document.getElementById("intro");
+    if (!intro) return;
+    if (root.dataset.intro !== "on") {
+      intro.remove();
+      return;
+    }
+    // The header shows one of two logo files, depending on the theme.
+    const home = [...document.querySelectorAll("#site-header .favicon")]
+      .map((img) => img.getBoundingClientRect())
+      .find((box) => box.width > 0);
+    const mark = intro.querySelector(".intro-mark");
+    const logo = intro.querySelector(".intro-logo");
+    const timers = [];
+    let over = false;
+
+    // Let the page in, then tidy up once it has settled.
+    const reveal = () => {
+      if (root.dataset.intro === "on") root.dataset.intro = "go";
+    };
+    const finish = () => {
+      if (over) return;
+      over = true;
+      timers.forEach(clearTimeout);
+      reveal();
+      intro.remove();
+      ["wheel", "touchmove", "keydown", "resize"].forEach((type) =>
+        window.removeEventListener(type, finish),
+      );
+      setTimeout(() => root.removeAttribute("data-intro"), 1200);
+    };
+    if (!home || !mark.animate) {
+      finish();
+      return;
+    }
+
+    // Laid out at its large size and scaled down, so it stays sharp.
+    // It shares the header logo's left edge and runs to the right margin,
+    // or to 45% of the window's height on wide, low windows.
+    const ratio = home.width / home.height;
+    const width = Math.min(
+      root.clientWidth - 2 * home.left,
+      window.innerHeight * 0.45 * ratio,
+    );
+    const height = width / ratio;
+    mark.style.width = `${width}px`;
+    mark.style.left = `${home.left}px`;
+    mark.style.top = `${home.top}px`;
+    const drop = window.innerHeight * 0.47 - height / 2 - home.top;
+    const blur = Math.min(width / 13, 60);
+
+    logo.animate(
+      [
+        { opacity: 0, filter: `blur(${blur}px)`, easing: "ease-out" },
+        {
+          opacity: 0.7,
+          filter: `blur(${blur * 0.8}px)`,
+          offset: 0.25,
+          easing: "ease-in-out",
+        },
+        { opacity: 1, filter: "blur(0px)" },
+      ],
+      { duration: 1400, fill: "both" },
+    );
+    mark.animate(
+      [
+        { transform: `translateY(${drop}px) scale(1)` },
+        { transform: `translateY(0) scale(${home.width / width})` },
+      ],
+      {
+        delay: 1850,
+        duration: 850,
+        easing: "cubic-bezier(0.65, 0, 0.15, 1)",
+        fill: "both",
+      },
+    );
+    timers.push(setTimeout(reveal, 2300), setTimeout(finish, 2720));
+    intro.addEventListener("click", finish);
+    ["wheel", "touchmove", "keydown", "resize"].forEach((type) =>
+      window.addEventListener(type, finish, { passive: true }),
+    );
+  })();
+</script>
+
+<style is:global>
+  .intro {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    overflow: hidden;
+    color: rgb(0, 0, 0);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html[data-intro] .intro {
+    display: block;
+  }
+  /* The same colour as ccspace_w.svg, the header's dark-theme logo. */
+  html.dark .intro {
+    color: rgb(195, 187, 179);
+  }
+  .intro-mark {
+    position: absolute;
+    transform-origin: 0 0;
+  }
+  .intro-logo {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  /* The header's own logo waits until the large one has landed on it. */
+  html[data-intro]:has(.intro) #site-header .favicon {
+    visibility: hidden;
+  }
+  html[data-intro="on"] #site-header nav > div:last-child,
+  html[data-intro="on"] footer,
+  html[data-intro="on"] .work-walker-d2,
+  html[data-intro="on"] .work-card {
+    opacity: 0 !important;
+    transition: none !important;
+  }
+  html[data-intro="go"] #site-header nav > div:last-child,
+  html[data-intro="go"] footer {
+    transition: opacity 0.6s ease-out;
+  }
+  /* Wide screens: the figure waits where the logo passes on its way up. */
+  html[data-intro="go"] .work-walker-d2 {
+    animation: intro-figure 0.5s ease-out 0.45s backwards;
+  }
+  @keyframes intro-figure {
+    from {
+      opacity: 0;
+    }
+  }
+  html[data-intro="go"] .work-card {
+    transition:
+      opacity 0.75s ease-out,
+      transform 0.85s cubic-bezier(0.215, 0.61, 0.355, 1);
+  }
+  html[data-intro="go"] .work-card:nth-of-type(2) {
+    transition-delay: 0.09s;
+  }
+  html[data-intro="go"] .work-card:nth-of-type(n + 3) {
+    transition-delay: 0.18s;
+  }
+  /* Phones only: on wide screens a row holds the fixed photo pane, which
+     a transform would pull out of place. */
+  @media (max-width: 799px) {
+    html[data-intro="on"] .work-card {
+      transform: translateY(46px) !important;
+    }
+  }
+</style>

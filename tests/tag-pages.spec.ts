@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./fixtures";
 import { TAGS_PAGE, TAG_PAGE } from "./pages";
 
 test.describe("Tag pages", () => {

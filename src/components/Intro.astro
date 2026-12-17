@@ -1,7 +1,8 @@
 ---
 // Opening screen of the site: on the paper background the CC Space
-// wordmark comes into focus as wide as the page, like a magazine's
-// masthead, then shrinks onto the header's logo while the works rise in.
+// wordmark comes into focus, like a magazine's masthead, then shrinks onto
+// the header's logo while the works rise in. On phones it is as wide as the
+// page; on wide screens as wide as the list on the left.
 //
 // Whether it plays is decided before the first paint by the inline script
 // in BaseLayout.astro, which sets <html data-intro="on">: only when /works/
@@ -57,11 +58,14 @@ import Logo from "../assets/logo/ccspace_b.svg";
     }
 
     // Laid out at its large size and scaled down, so it stays sharp.
-    // It shares the header logo's left edge and runs to the right margin,
-    // or to 45% of the window's height on wide, low windows.
+    // It shares the header logo's left edge, so it shrinks straight up.
+    // Phones: it runs to the right margin. Wide screens: it is as wide as
+    // the list (46%, .work-list in WorkList.css). Never taller than 45% of
+    // the window.
     const ratio = home.width / home.height;
+    const share = matchMedia("(min-width: 800px)").matches ? 0.46 : 1;
     const width = Math.min(
-      root.clientWidth - 2 * home.left,
+      (root.clientWidth - 2 * home.left) * share,
       window.innerHeight * 0.45 * ratio,
     );
     const height = width / ratio;
@@ -97,6 +101,21 @@ import Logo from "../assets/logo/ccspace_b.svg";
       },
     );
     timers.push(setTimeout(reveal, 2300), setTimeout(finish, 2720));
+
+    // Use the wait: once the page's own files are in, fetch the first
+    // rows' large photos, so a row opens with its photo already there.
+    // Not on data saver, and at low priority.
+    const early = () => {
+      if (navigator.connection?.saveData) return;
+      [...document.querySelectorAll(".work-card-big img")]
+        .slice(0, 3)
+        .forEach((img) => {
+          img.fetchPriority = "low";
+          img.loading = "eager";
+        });
+    };
+    if (document.readyState === "complete") early();
+    else window.addEventListener("load", early, { once: true });
     intro.addEventListener("click", finish);
     ["wheel", "touchmove", "keydown", "resize"].forEach((type) =>
       window.addEventListener(type, finish, { passive: true }),

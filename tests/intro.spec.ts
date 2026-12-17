@@ -3,6 +3,15 @@ import { test, expect, type Page } from "@playwright/test";
 // The opening screen (Intro.astro). Uses Playwright's own `test`: the
 // shared fixture marks the intro as seen.
 
+// Opens the index with its timers stopped, so the opening screen stays up
+// however slow the machine is, until a test runs the clock on.
+const openHeld = async (page: Page) => {
+  await page.clock.install({ time: 0 });
+  await page.clock.pauseAt(1000);
+  await page.goto("/works/");
+  await expect(page.locator(".intro-logo")).toBeVisible();
+};
+
 const state = (page: Page) =>
   page.evaluate(() => document.documentElement.dataset.intro ?? "none");
 
@@ -16,8 +25,13 @@ for (const [name, viewport] of [
     test("plays once, lands on the header logo and leaves the page", async ({
       page,
     }) => {
-      await page.goto("/works/", { waitUntil: "commit" });
-      await expect(page.locator(".intro-logo")).toBeVisible();
+      await openHeld(page);
+      // Page-wide on phones, as wide as the list on wide screens.
+      const widths = await page.evaluate(() => ({
+        mark: document.querySelector<HTMLElement>(".intro-mark")!.offsetWidth,
+        list: document.querySelector<HTMLElement>(".work-list")!.offsetWidth,
+      }));
+      expect(Math.abs(widths.mark - widths.list)).toBeLessThanOrEqual(1);
       // Just before it is removed, the mark sits on the header's logo.
       const gap = await page.evaluate(async () => {
         const mark = document.querySelector(".intro-mark")!;
@@ -28,7 +42,6 @@ for (const [name, viewport] of [
         const b = [...document.querySelectorAll("#site-header .favicon")]
           .map((el) => el.getBoundingClientRect())
           .find((box) => box.width > 0)!;
-        move.play();
         return Math.max(
           Math.abs(a.left - b.left),
           Math.abs(a.top - b.top),
@@ -36,6 +49,7 @@ for (const [name, viewport] of [
         );
       });
       expect(gap).toBeLessThan(1);
+      await page.clock.runFor(5000);
       await expect(page.locator("#intro")).toHaveCount(0);
       await expect.poll(() => state(page)).toBe("none");
       await expect(page.locator("#site-header .favicon").first()).toBeVisible();
@@ -51,10 +65,9 @@ for (const [name, viewport] of [
     test("a tap skips it without opening what is underneath", async ({
       page,
     }) => {
-      await page.goto("/works/", { waitUntil: "commit" });
-      await page.locator(".intro-logo").waitFor();
+      await openHeld(page);
       await page.mouse.click(viewport.width / 2, 150);
-      await expect(page.locator("#intro")).toHaveCount(0, { timeout: 500 });
+      await expect(page.locator("#intro")).toHaveCount(0);
       await expect(page).toHaveURL(/\/works\/$/);
       await expect(page.locator(".work-card").first()).toHaveCSS(
         "opacity",
@@ -63,6 +76,28 @@ for (const [name, viewport] of [
     });
   });
 }
+
+test("fetches the first rows' large photos while it plays", async ({
+  browser,
+}) => {
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    baseURL: test.info().project.use.baseURL,
+  });
+  const page = await context.newPage();
+  await page.goto("/works/");
+  const loaded = () =>
+    page.$$eval(".work-card-big img", (imgs) =>
+      imgs.map((img) => {
+        const photo = img as HTMLImageElement;
+        return photo.complete && photo.naturalWidth > 0;
+      }),
+    );
+  await expect
+    .poll(async () => (await loaded()).filter(Boolean).length)
+    .toBe(Math.min(3, (await loaded()).length));
+  await context.close();
+});
 
 test("does not play after entering on another page", async ({ page }) => {
   await page.goto("/about/");

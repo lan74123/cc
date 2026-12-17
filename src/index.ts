@@ -157,6 +157,13 @@ export default {
       }
       return handleContact(request, env);
     }
-    return env.ASSETS.fetch(request);
+    const response = await env.ASSETS.fetch(request);
+    if (response.status !== 404) return response;
+    // public/_headers gives everything under /_astro/ a year's cache, a
+    // missing file's 404 included. Just after a deploy a new file can be
+    // missing for a moment; a browser must not remember that.
+    const missing = new Response(response.body, response);
+    missing.headers.set("Cache-Control", "no-store");
+    return missing;
   },
 } satisfies ExportedHandler<Env>;
